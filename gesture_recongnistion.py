@@ -35,6 +35,7 @@ def swipe_gesture(landmarks_1,t1,landmarks_2,t2):
     """
     # Calculate the average x position of the wrist (landmark #0) in both frames
     index_x_1 = landmarks_1[0][8].x
+    index_x_2 = landmarks_2[0][8].x
     
     # Determine the direction of the swipe
     if index_x_2 < index_x_1 - 0.05 and t2 - t1 < time_diff:  # Threshold for left swipe
