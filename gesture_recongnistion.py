@@ -20,6 +20,7 @@
 # }
 
 def swipe_gesture(landmarks_1,t1,landmarks_2,t2):
+    time_diff = 100
     """
     Detects a swipe gesture based on the movement of the hand landmarks.
     
@@ -33,13 +34,12 @@ def swipe_gesture(landmarks_1,t1,landmarks_2,t2):
         str: 'left' if swipe left, 'right' if swipe right, None otherwise.
     """
     # Calculate the average x position of the wrist (landmark #0) in both frames
-    index_x_1 = landmarks_1['landmarks'][0][8]['x']
-    index_x_2 = landmarks_2['landmarks'][0][8]['x']
+    index_x_1 = landmarks_1[0][8].x
     
     # Determine the direction of the swipe
-    if index_x_2 < index_x_1 - 0.05 and t2 - t1 < 0.5:  # Threshold for left swipe
-        return 'left'
-    elif index_x_2 > index_x_1 + 0.05 and t2 - t1 < 0.5:  # Threshold for right swipe
+    if index_x_2 < index_x_1 - 0.05 and t2 - t1 < time_diff:  # Threshold for left swipe
         return 'right'
+    elif index_x_2 > index_x_1 + 0.05 and t2 - t1 < time_diff:  # Threshold for right swipe
+        return 'left'
     
     return None
