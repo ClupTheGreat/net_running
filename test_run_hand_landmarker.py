@@ -81,14 +81,6 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
         list_of_frames.pop()
         time_stamps.pop()
         if current_gesture != 'None' and current_gesture != 'none' and current_gesture != None and current_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
-            # print("hello world")
-            pyautogui.keyDown('win')
-            pyautogui.keyDown('shift')
-            pyautogui.keyDown(f'{current_gesture}')
-            time.sleep(0.01)
-            pyautogui.keyUp('win')
-            pyautogui.keyUp('shift')
-            pyautogui.keyUp(f'{current_gesture}')
             print(time_stamps[0],last_gesture_time,cooldown_time, time_stamps[0]-last_gesture_time)
             last_gesture_time = time_stamps[-1]
             switch_screens(current_gesture)
@@ -99,7 +91,7 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
             minimize_tab(minimise_gesture)
             last_gesture = f'{minimise_gesture}'
             print(minimise_gesture)
-        elif scroll_gesture != 'None' and scroll_gesture != 'none' and scroll_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
+        elif scroll_gesture != 'None' and scroll_gesture != 'none' and scroll_gesture != None and scroll_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
             last_gesture_time = time_stamps[-1]
             scroll_down(scroll_gesture)
             last_gesture = f'{scroll_gesture}'

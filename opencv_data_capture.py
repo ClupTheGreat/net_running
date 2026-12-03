@@ -4,6 +4,7 @@ import mediapipe as mp
 
 def stream_webcam(hand_landmarker: mp.tasks.vision.HandLandmarker, camera_index: int = 0, get_latest=None):
     cap = cv2.VideoCapture(camera_index)
+    last_timestamp_ms = -1
     try:
         while cap.isOpened():
             ok, bgr_frame = cap.read()
@@ -12,6 +13,9 @@ def stream_webcam(hand_landmarker: mp.tasks.vision.HandLandmarker, camera_index:
             rgb_frame = cv2.cvtColor(bgr_frame, cv2.COLOR_BGR2RGB)
             mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_frame)
             timestamp_ms = time.monotonic_ns() // 1_000_000
+            if timestamp_ms <= last_timestamp_ms:
+                timestamp_ms = last_timestamp_ms + 1
+            last_timestamp_ms = timestamp_ms
             hand_landmarker.detect_async(mp_image, timestamp_ms)
 
             result = get_latest() if get_latest else None
