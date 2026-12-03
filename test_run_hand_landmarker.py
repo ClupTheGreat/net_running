@@ -51,6 +51,7 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
 
     if start_gesture and len(time_stamps) > 2:
         current_gesture = gesture_recongnistion.swipe_gesture(landmarks_1=list_of_frames[0],t1=time_stamps[0], landmarks_2=list_of_frames[-1], t2=time_stamps[-1])
+        minimise_gesture = gesture_recongnistion.minimize_gesture(landmarks_1=list_of_frames[0],t1=time_stamps[0], landmarks_2=list_of_frames[-1], t2=time_stamps[-1])
         list_of_frames.popleft()
         time_stamps.popleft()
         list_of_frames.pop()
@@ -71,6 +72,20 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
             print(current_gesture)
             # keyboard.send(f'windows+shift+{current_gesture}')
             last_gesture = f'{current_gesture}'
+        elif minimise_gesture != 'None' and minimise_gesture != 'none' and minimise_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
+            pyautogui.keyDown('win')
+            pyautogui.keyDown(f'{minimise_gesture}')
+            time.sleep(0.01)
+            pyautogui.keyUp('win')
+            pyautogui.keyUp(f'{minimise_gesture}')
+            print(time_stamps[0],last_gesture_time,cooldown_time, time_stamps[0]-last_gesture_time)
+            last_gesture_time = time_stamps[-1]
+
+            # pyautogui.hotkey('win', 'shift', f'{current_gesture}')
+            print(minimise_gesture)
+            # keyboard.send(f'windows+shift+{current_gesture}')
+            last_gesture = f'{minimise_gesture}'
+
         else:
             last_gesture = 'None'
     

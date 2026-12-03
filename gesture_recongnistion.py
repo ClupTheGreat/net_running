@@ -100,6 +100,6 @@ def minimize_gesture(landmarks_1,t1,landmarks_2,t2):
         ring_direction_y_2 > 0 > ring_direction_y_1 and
         pinky_direction_y_2 > 0 > pinky_direction_y_1 and
         t2 - t1 < time_diff):
-        return 'minimize'
+        return 'down'
     
     return None
