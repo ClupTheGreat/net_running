@@ -103,3 +103,30 @@ def minimize_gesture(landmarks_1,t1,landmarks_2,t2):
         return 'down'
     
     return None
+
+def scroll_gesture(landmarks_1,t1,landmarks_2,t2):
+    time_diff = 100
+    """
+    Detects a scroll gesture based on the movement of the hand landmarks.
+    
+    Args:
+        landmarks_1: List of landmarks from the first frame.
+        t1: Timestamp of the first frame.
+        landmarks_2: List of landmarks from the second frame.
+        t2: Timestamp of the second frame.
+        
+    Returns:
+        str: 'up' if scroll up, 'down' if scroll down, None otherwise.
+    """
+    # Calculate the average y position of the wrist (landmark #0) in both frames
+    index_tip_y_1 = landmarks_1[0][8].y
+    index_tip_y_2 = landmarks_2[0][8].y
+    
+    
+    # Determine the direction of the scroll
+    if index_tip_y_2 < index_tip_y_1 - 0.05 and t2 - t1 < time_diff:  # Threshold for scroll up
+        return 'up'
+    elif index_tip_y_2 > index_tip_y_1 + 0.05 and t2 - t1 < time_diff:  # Threshold for scroll down
+        return 'down'
+    
+    return None
