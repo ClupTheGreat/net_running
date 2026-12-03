@@ -25,6 +25,26 @@ starting_time = None
 last_gesture = 'None'
 last_gesture_time = 0
 
+def switch_screens(current_gesture):
+    pyautogui.keyDown('win')
+    pyautogui.keyDown('shift')
+    pyautogui.keyDown(f'{current_gesture}')
+    time.sleep(0.01)
+    pyautogui.keyUp('win')
+    pyautogui.keyUp('shift')
+    pyautogui.keyUp(f'{current_gesture}')
+
+def minimize_tab(current_gesture):
+    pyautogui.keyDown('win')
+    pyautogui.keyDown(f'{current_gesture}')
+    time.sleep(0.01)
+    pyautogui.keyUp('win')
+    pyautogui.keyUp(f'{current_gesture}')
+
+def scroll_down(current_gesture):
+    pyautogui.keyDown('pagedown')
+    pyautogui.keyUp('pagedown')
+
 def on_result(result, output_image: mp.Image, timestamp_ms: int):
     global starting_time
     global last_gesture
@@ -50,41 +70,32 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
         start_gesture = True
 
     if start_gesture and len(time_stamps) > 2:
+        # detect gestures
         current_gesture = gesture_recongnistion.swipe_gesture(landmarks_1=list_of_frames[0],t1=time_stamps[0], landmarks_2=list_of_frames[-1], t2=time_stamps[-1])
         minimise_gesture = gesture_recongnistion.minimize_gesture(landmarks_1=list_of_frames[0],t1=time_stamps[0], landmarks_2=list_of_frames[-1], t2=time_stamps[-1])
+        scroll_gesture = gesture_recongnistion.scroll_gesture(landmarks_1=list_of_frames[0],t1=time_stamps[0], landmarks_2=list_of_frames[-1], t2=time_stamps[-1])
+
+        # managing timeouts
         list_of_frames.popleft()
         time_stamps.popleft()
         list_of_frames.pop()
         time_stamps.pop()
         if current_gesture != 'None' and current_gesture != 'none' and current_gesture != None and current_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
-            # print("hello world")
-            pyautogui.keyDown('win')
-            pyautogui.keyDown('shift')
-            pyautogui.keyDown(f'{current_gesture}')
-            time.sleep(0.01)
-            pyautogui.keyUp('win')
-            pyautogui.keyUp('shift')
-            pyautogui.keyUp(f'{current_gesture}')
-            print(time_stamps[0],last_gesture_time,cooldown_time, time_stamps[0]-last_gesture_time)
             last_gesture_time = time_stamps[-1]
-
-            # pyautogui.hotkey('win', 'shift', f'{current_gesture}')
-            print(current_gesture)
-            # keyboard.send(f'windows+shift+{current_gesture}')
+            switch_screens(current_gesture)
             last_gesture = f'{current_gesture}'
+            print(current_gesture)
         elif minimise_gesture != 'None' and minimise_gesture != 'none' and minimise_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
-            pyautogui.keyDown('win')
-            pyautogui.keyDown(f'{minimise_gesture}')
-            time.sleep(0.01)
-            pyautogui.keyUp('win')
-            pyautogui.keyUp(f'{minimise_gesture}')
-            print(time_stamps[0],last_gesture_time,cooldown_time, time_stamps[0]-last_gesture_time)
             last_gesture_time = time_stamps[-1]
-
-            # pyautogui.hotkey('win', 'shift', f'{current_gesture}')
-            print(minimise_gesture)
-            # keyboard.send(f'windows+shift+{current_gesture}')
+            minimize_tab(minimise_gesture)
             last_gesture = f'{minimise_gesture}'
+            print(minimise_gesture)
+        elif scroll_gesture != 'None' and scroll_gesture != 'none' and minimise_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
+            last_gesture_time = time_stamps[-1]
+            scroll_down(scroll_gesture)
+            last_gesture = f'{scroll_gesture}'
+            print(scroll_gesture)
+            
 
         else:
             last_gesture = 'None'
