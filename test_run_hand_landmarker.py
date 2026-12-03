@@ -25,6 +25,22 @@ starting_time = None
 last_gesture = 'None'
 last_gesture_time = 0
 
+def switch_screens(current_gesture):
+    pyautogui.keyDown('win')
+    pyautogui.keyDown('shift')
+    pyautogui.keyDown(f'{current_gesture}')
+    time.sleep(0.01)
+    pyautogui.keyUp('win')
+    pyautogui.keyUp('shift')
+    pyautogui.keyUp(f'{current_gesture}')
+
+def minimize_tab(current_gesture):
+    pyautogui.keyDown('win')
+    pyautogui.keyDown(f'{current_gesture}')
+    time.sleep(0.01)
+    pyautogui.keyUp('win')
+    pyautogui.keyUp(f'{current_gesture}')
+
 def on_result(result, output_image: mp.Image, timestamp_ms: int):
     global starting_time
     global last_gesture
@@ -58,26 +74,14 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
         time_stamps.pop()
         if current_gesture != 'None' and current_gesture != 'none' and current_gesture != None and current_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
             # print("hello world")
-            pyautogui.keyDown('win')
-            pyautogui.keyDown('shift')
-            pyautogui.keyDown(f'{current_gesture}')
-            time.sleep(0.01)
-            pyautogui.keyUp('win')
-            pyautogui.keyUp('shift')
-            pyautogui.keyUp(f'{current_gesture}')
             print(time_stamps[0],last_gesture_time,cooldown_time, time_stamps[0]-last_gesture_time)
             last_gesture_time = time_stamps[-1]
-
+            switch_screens(current_gesture)
             # pyautogui.hotkey('win', 'shift', f'{current_gesture}')
             print(current_gesture)
             # keyboard.send(f'windows+shift+{current_gesture}')
             last_gesture = f'{current_gesture}'
         elif minimise_gesture != 'None' and minimise_gesture != 'none' and minimise_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
-            pyautogui.keyDown('win')
-            pyautogui.keyDown(f'{minimise_gesture}')
-            time.sleep(0.01)
-            pyautogui.keyUp('win')
-            pyautogui.keyUp(f'{minimise_gesture}')
             print(time_stamps[0],last_gesture_time,cooldown_time, time_stamps[0]-last_gesture_time)
             last_gesture_time = time_stamps[-1]
 
