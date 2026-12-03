@@ -99,7 +99,7 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
             minimize_tab(minimise_gesture)
             last_gesture = f'{minimise_gesture}'
             print(minimise_gesture)
-        elif scroll_gesture != 'None' and scroll_gesture != 'none' and minimise_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
+        elif scroll_gesture != 'None' and scroll_gesture != 'none' and scroll_gesture != None and minimise_gesture != last_gesture and time_stamps[0] - last_gesture_time > cooldown_time:
             last_gesture_time = time_stamps[-1]
             scroll_down(scroll_gesture)
             last_gesture = f'{scroll_gesture}'
